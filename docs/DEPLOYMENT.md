@@ -44,14 +44,16 @@ or connect the repository in the Netlify UI (build command and publish directory
 
 ### Function configuration
 
-| Function | Route | Memory |
-| --- | --- | --- |
-| `status.mts` | `GET /api/status` | 1,024 MB |
-| `diagnostics.mts` | `GET /api/diagnostics` | 1,024 MB |
-| `chat.mts` | `POST /api/chat` | 4,096 MB (platform maximum) |
+| Function | Route |
+| --- | --- |
+| `status.mts` | `GET /api/status` |
+| `diagnostics.mts` | `GET /api/diagnostics` |
+| `chat.mts` | `POST /api/chat` |
 
-The `memory` value in each function's `config` export is honored only on credit-based Pro/Enterprise
-plans. Without it, functions run at the 1 GiB default. Either way the model does not fit.
+All three functions use Netlify's default 1,024 MB allocation. Leave `memory` and `vcpu` unset:
+Netlify rejects explicit resource settings on the Free plan, even when they match the default.
+Custom allocations require a credit-based Pro or Enterprise plan, and the model still does not fit
+at the 4,096 MB maximum.
 
 The functions use the Web-standard handler signature (`Request → Response`). `chat.mts` streams SSE
 when (and only when) a verified checkpoint is loaded. Netlify's synchronous/streaming cap is 60 s.
@@ -89,7 +91,7 @@ npm run preview     # http://localhost:3000, binds 0.0.0.0
 ```
 
 `server/dev.mts` mounts the exact function handlers and serves `dist/`, so local behaviour matches
-Netlify apart from the platform's 60 s/4 GiB enforcement.
+Netlify apart from the platform's execution time and memory limits.
 
 ## Cold start and limits
 

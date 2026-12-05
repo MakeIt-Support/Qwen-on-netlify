@@ -7,10 +7,8 @@ import {
   type SamplingParams,
 } from '../../engine/index.ts';
 
-export const config: Config & { memory?: string } = {
+export const config: Config = {
   path: '/api/chat',
-  // 4 GiB is the platform maximum; the model still does not fit (see diagnostics).
-  memory: '4096mb',
 };
 
 interface ChatRequest {

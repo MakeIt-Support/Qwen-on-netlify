@@ -7,9 +7,8 @@ import {
 } from '../../engine/index.ts';
 import { REFERENCE_CONFIG } from '../../engine/config.ts';
 
-export const config: Config & { memory?: string } = {
+export const config: Config = {
   path: '/api/diagnostics',
-  memory: '1024mb',
 };
 
 export default async function handler(): Promise<Response> {
