@@ -1,9 +1,8 @@
 import type { Config } from '@netlify/functions';
 import { getEngine } from '../../engine/model.ts';
 
-export const config: Config & { memory?: string } = {
+export const config: Config = {
   path: '/api/status',
-  memory: '1024mb',
 };
 
 export default async function handler(): Promise<Response> {
