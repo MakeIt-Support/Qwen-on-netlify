@@ -1,0 +1,10 @@
+{
+  "_comment": "Template only. Do not set verifiedAgainstReference to true until the layer-2 PLE output matches a fixture from the Qwen4 reference implementation.",
+  "algorithm": "fnv1a32",
+  "bigramSalt": 0,
+  "trigramSalt": 0,
+  "tableTensor": "REPLACE_WITH_PLE_TABLE_TENSOR",
+  "projectionTensor": "REPLACE_WITH_PLE_PROJECTION_TENSOR",
+  "gateTensor": "REPLACE_WITH_PLE_GATE_TENSOR",
+  "verifiedAgainstReference": false
+}

@@ -1,0 +1,39 @@
+{
+  "name": "qwen4-netlify-native-inference",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Experimental Qwen4-35B-A3B inference engine targeting Netlify Functions, with an honest feasibility gate.",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.app.json --noEmit && vite build",
+    "preview": "node --import tsx server/dev.mts",
+    "start": "node --import tsx server/dev.mts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "verify:model": "node --import tsx scripts/verify-model.ts",
+    "package:model": "node --import tsx scripts/package-model.ts",
+    "feasibility": "node --import tsx scripts/feasibility.ts",
+    "diagnose": "node --import tsx scripts/diagnose.ts"
+  },
+  "dependencies": {
+    "highlight.js": "^11.11.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^3.1.10",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7"
+  }
+}

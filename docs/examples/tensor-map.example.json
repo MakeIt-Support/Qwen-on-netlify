@@ -1,0 +1,54 @@
+{
+  "_comment": "Illustrative shape only. The packager generates the real map from the checkpoint index. Keys shown as REPLACE_WITH_... must be filled from model.safetensors.index.json and reviewed.",
+  "embed": "model.embed_tokens.weight",
+  "lmHead": "lm_head.weight",
+  "finalNorm": "model.norm.weight",
+  "ple": {
+    "table": "REPLACE_WITH_PLE_TABLE_TENSOR",
+    "projection": "REPLACE_WITH_PLE_PROJECTION_TENSOR",
+    "gate": "REPLACE_WITH_PLE_GATE_TENSOR"
+  },
+  "layers": {
+    "0": {
+      "inputNorm": "model.layers.0.input_layernorm.weight",
+      "postNorm": "model.layers.0.post_attention_layernorm.weight",
+      "router": "model.layers.0.mlp.gate.weight",
+      "sharedGate": "model.layers.0.mlp.shared_expert.gate_proj.weight",
+      "sharedUp": "model.layers.0.mlp.shared_expert.up_proj.weight",
+      "sharedDown": "model.layers.0.mlp.shared_expert.down_proj.weight",
+      "residualMixDown": "REPLACE_WITH_RESIDUAL_MIX_DOWN",
+      "residualMixUp": "REPLACE_WITH_RESIDUAL_MIX_UP",
+      "residualWriteDown": "REPLACE_WITH_RESIDUAL_WRITE_DOWN",
+      "residualWriteUp": "REPLACE_WITH_RESIDUAL_WRITE_UP",
+      "delta": {
+        "qkv": "model.layers.0.linear_attn.in_proj_qkv.weight",
+        "out": "model.layers.0.linear_attn.out_proj.weight",
+        "conv": "model.layers.0.linear_attn.conv1d.weight",
+        "decay": "model.layers.0.linear_attn.in_proj_a.weight",
+        "write": "model.layers.0.linear_attn.in_proj_b.weight"
+      }
+    },
+    "3": {
+      "inputNorm": "model.layers.3.input_layernorm.weight",
+      "postNorm": "model.layers.3.post_attention_layernorm.weight",
+      "router": "model.layers.3.mlp.gate.weight",
+      "sharedGate": "model.layers.3.mlp.shared_expert.gate_proj.weight",
+      "sharedUp": "model.layers.3.mlp.shared_expert.up_proj.weight",
+      "sharedDown": "model.layers.3.mlp.shared_expert.down_proj.weight",
+      "residualMixDown": "REPLACE_WITH_RESIDUAL_MIX_DOWN",
+      "residualMixUp": "REPLACE_WITH_RESIDUAL_MIX_UP",
+      "residualWriteDown": "REPLACE_WITH_RESIDUAL_WRITE_DOWN",
+      "residualWriteUp": "REPLACE_WITH_RESIDUAL_WRITE_UP",
+      "qsa": {
+        "q": "model.layers.3.self_attn.q_proj.weight",
+        "k": "model.layers.3.self_attn.k_proj.weight",
+        "v": "model.layers.3.self_attn.v_proj.weight",
+        "o": "model.layers.3.self_attn.o_proj.weight",
+        "qNorm": "model.layers.3.self_attn.q_norm.weight",
+        "kNorm": "model.layers.3.self_attn.k_norm.weight",
+        "indexerQ": "REPLACE_WITH_INDEXER_Q",
+        "indexerK": "REPLACE_WITH_INDEXER_K"
+      }
+    }
+  }
+}
